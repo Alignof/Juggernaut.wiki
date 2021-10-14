@@ -15,5 +15,5 @@ Juggernautの第0回をSECCON内のイベントである[第1回SECCONCON](https
 - Juggernautを友達とやってみたい方
 
 第1回に向けてJuggernautの楽しさや複雑さを伝えられたらと思います．  
-応募締め切りは10/16 ~10:00までです．ご応募お待ちしてます！
+応募締め切りは10/16 ~10:00までです．ご応募お待ちしてます！  
 [https://www.seccon.jp/2021/seccon_contest/secconcon.html](https://www.seccon.jp/2021/seccon_contest/secconcon.html)
