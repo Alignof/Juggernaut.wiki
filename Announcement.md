@@ -1,5 +1,3 @@
-# お知らせ
-
 ## Juggernaut#000 開催のお知らせ
 Juggernautの第0回をSECCON内のイベントである[第1回SECCONCON](https://www.seccon.jp/2021/seccon_contest/secconcon.html)
 で10/16に開催することになりました！  
