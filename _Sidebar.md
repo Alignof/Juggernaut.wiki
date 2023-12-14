@@ -5,3 +5,4 @@
 - [競技運営](https://github.com/Alignof/Juggernaut/wiki/control)
 - [開催履歴](https://github.com/Alignof/Juggernaut/wiki/history)
 - [お知らせ](https://github.com/Alignof/Juggernaut/wiki/announcement)
+- [作問者ガイド](https://github.com/Alignof/Juggernaut/wiki/giver_guide)
