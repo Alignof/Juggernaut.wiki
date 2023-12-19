@@ -1,3 +1,11 @@
+## Juggernaut#001 開催のお知らせ
+12月23日に浅草橋で開催される SECCON 2023 電脳会議で Juggernaut 初のオフライン開催が決定しました！  
+[https://www.seccon.jp/2023/ep231223.html](https://www.seccon.jp/2023/ep231223.html)  
+競技者と作問者の両方を募集しています．  
+皆さん是非ご参加ください．  
+
+応募は電脳会議の参加登録から行えるようです．
+
 ## Juggernaut#000 開催のお知らせ
 Juggernautの第0回をSECCON内のイベントである[第1回SECCONCON](https://www.seccon.jp/2021/seccon_contest/secconcon.html)
 で10/16に開催することになりました！  
