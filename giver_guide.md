@@ -64,3 +64,75 @@ ESP32のピンアサインは以下のようになっています．
 |GPIO12     |12                     |
 
 ブレッドボードの配線にはハードワイヤを，装置へのピンの接続はソフトのジャンプワイヤを使うと分かりやすいでしょう．
+
+### プログラム
+プログラムはArduino IDEを使って書きこみます．  
+サンプルは[https://github.com/Alignof/Juggernaut/tree/master/example_src/Timer](https://github.com/Alignof/Juggernaut/tree/master/example_src/Timer)に置いてあります．  
+このディレクトリには`Timer.ino`，`control.h`，`control.ino`の3つのファイルがありますが，giverが触るのはプロジェクト名と同じ`Timer.ino`だけです．  
+残りの2つは装置の制御用なので改変しないでください．  
+
+giverが書くコードは以下のようになっています．
+```c++
+#include "control.h"
+#include "freertos/event_groups.h"
+#include "freertos/task.h"
+
+//=============================================================================
+//  START of giver code (copy the below code you wrote into the specification)
+//=============================================================================
+
+int time_limit = 300;
+
+// giver pin assgin
+const uint8_t NAVY_BUTTON  = 22;
+const uint8_t WHITE_BUTTON = 18;
+const uint8_t RED_BUTTON   = 19;
+const uint8_t BLUE_BUTTON  = 23;
+
+void setup_pin(void) {
+	pinMode(NAVY_BUTTON, INPUT_PULLUP);
+	pinMode(WHITE_BUTTON, INPUT_PULLUP);
+	pinMode(RED_BUTTON, INPUT_PULLUP);
+	pinMode(BLUE_BUTTON, INPUT_PULLUP);
+}
+
+void gaming(void *pvParameters) {
+	bool flag1 = false;
+	bool flag2 = false;
+	bool flag3 = false;
+	bool flag4 = false;
+
+	while(1) {
+		delay(1);
+		flag1 = (digitalRead(NAVY_BUTTON) == LOW);
+		flag2 = (digitalRead(WHITE_BUTTON) == HIGH);
+		flag3 = (digitalRead(BLUE_BUTTON) == LOW);
+		flag4 = (digitalRead(RED_BUTTON) == HIGH);
+
+		// succeeded
+		if(flag1 && flag2 && flag3) {
+			succeeded();
+		}
+
+		// failed
+		if(!flag4) {
+			failed();
+		}
+	}
+}
+
+//=============================================================================
+//  END of giver code
+//=============================================================================
+```
+
+変数`time_limit`には問題の制限時間を秒単位ので設定してください．例では300秒なので5分です．  
+関数`setup_pin`には入出力に設定するピンの設定を書いてください．  
+  
+関数`gaming`がmain関数のような役割をします．ここに成功/失敗の判定を書いていくことになります．  
+成功/失敗の判定は`succeeded`関数と`failed`関数に飛んだかで判定します．定義は`control.ino`に書かれています．  
+`succeeded`関数に飛べばタイマが止まりランプが緑になります．つまりここがsolverの目指すゴールです．  
+`failed`関数に飛ぶとランプが赤になりブザーが鳴ります．  
+
+成功条件と失敗条件は必ず1つは設定しなくてはなりません．
+
