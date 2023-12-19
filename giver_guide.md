@@ -27,7 +27,7 @@ Juggrnautで使用する装置は下図のような構成になっています�
 単にスイッチ4つを使った問題でも配線を工夫すればかなり難しい問題になるでしょう．
 
 作問に関するレギュレーションを[公式](https://github.com/Alignof/Juggernaut/blob/master/regulation.md)から抜粋していくつか紹介しておきます．
-- giver（出題者）は装置を装置の制限時間の15%以内の時間で一度解除し動作を確認しなければならない（15%ルール）．
+- giver（出題者）は装置を装置の制限時間の15%以内の時間で一度解除し動作を確認しなければならない（15%ルール）
     - 装置の制限時間が10分なら，giverは90秒以内に解除状態に持っていく必要があります．
     - 答えを知っている人なら確実に短時間で解ける問題にするため．考える時間も操作する時間もたくさん必要な問題を防ぐため．
 - 解除条件にランダムな要素を入れる
@@ -43,3 +43,24 @@ Juggrnautで使用する装置は下図のような構成になっています�
     - もちろんすべてのflagを満たさないと解けないといったものはこの規制には当たりません．
 
 レギュレーションに合致してそうなことを確認したら回路を組んでいきましょう．
+
+### 回路の作成
+実際に回路を組んでみます．
+
+VCCとGNDは専用のピンから，I/OはESP32-DevKit-Cのピンから直接取ります．
+ESP32のピンアサインは以下のようになっています．
+![https://github.com/bdring/FluidNC/wiki/images/dev_kit_pinout.jpg](https://github.com/bdring/FluidNC/wiki/images/dev_kit_pinout.jpg)
+![https://raw.githubusercontent.com/wiki/bdring/FluidNC/images/pin_ref.jpg](https://raw.githubusercontent.com/wiki/bdring/FluidNC/images/pin_ref.jpg)
+ピンによっては使えない/入力しか使えないなど様々な条件があるため注意してください．
+
+また，以下のピンは装置の制御のために使っているため競技部では使えません．
+|ピン番号   |ピンに書かれている名前 |
+|---        |---                    |
+|GPI39      |VP                     |
+|GPI36      |VN                     |
+|GPIO25     |25                     |
+|GPIO26     |26                     |
+|GPIO27     |27                     |
+|GPIO12     |12                     |
+
+ブレッドボードの配線にはハードワイヤを，装置へのピンの接続はソフトのジャンプワイヤを使うと分かりやすいでしょう．
